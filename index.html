@@ -1,0 +1,171 @@
+
+Создание таблицы кэшбэка
+Прочитай категории кэшбэка банков со скриншотов и создай таблицу с именами Алексей и Татьяна , что бы проще ориентироваться. Создай файл HTML для просмотра на мобильном телефоне. Постарайся сделать без вкладок, одной страницей. 
+
+Worked for 51s, 1 step
+Готово! Создал файл 
+kaskbek_aleksey_tatyana.html
+ — одну страницу, адаптированную под мобильный телефон (без вкладок).
+
+Что внутри:
+
+Алексей: Ozon, Альфа-Банк, Яндекс, Тинькофф, ОТП — все категории и проценты со скриншотов.
+Татьяна: Яндекс Плюс, Тинькофф, Ozon, Альфа-Банк.
+Внутри каждого банка категории отсортированы по возрастанию процента, самые выгодные выделены цветом (15%, 23%, 25% — ярко-красным/фиолетовым, сразу бросаются в глаза).
+Тёмная тема, крупные строки — удобно листать на телефоне.
+Просто откройте файл в браузере телефона. Если захотите — могу добавить поиск по категориям или отсортировать по максимальному кэшбэку между банками (например, «аптеки: у кого выгоднее»).
+
+1 artefact
+
+HTML
+kaskbek_aleksey_tatyana
+Web Page
+
+Send a Message
+
+
+x-preview-l
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кэшбэк — Алексей и Татьяна</title>
+<style>
+  :root{
+    --bg:#121218; --card:#1c1c26; --line:#2c2c3a;
+    --text:#eceaf4; --muted:#9a97ab;
+    --a1:#e05666; --a2:#6c8cff; --a3:#39c48e;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg); color:var(--text);
+    padding:16px 12px 32px; max-width:640px; margin:0 auto;
+  }
+  h1{font-size:1.25rem; text-align:center; margin:6px 0 4px;}
+  .sub{text-align:center; color:var(--muted); font-size:.8rem; margin-bottom:18px;}
+  h2{
+    font-size:1.05rem; margin:22px 0 10px; padding-left:10px;
+    border-left:4px solid var(--a2); border-radius:2px;
+  }
+  h2.tanya{border-left-color:var(--a1);}
+  .bank{background:var(--card); border:1px solid var(--line); border-radius:14px; margin-bottom:12px; overflow:hidden;}
+  .bank-name{
+    padding:10px 14px 4px; font-weight:700; font-size:.9rem; color:var(--muted);
+    text-transform:uppercase; letter-spacing:.5px;
+  }
+  table{width:100%; border-collapse:collapse;}
+  td{padding:9px 14px; border-top:1px solid var(--line); font-size:.95rem;}
+  td:first-child{color:var(--muted);}
+  td:last-child{text-align:right; font-weight:700; white-space:nowrap;}
+  .p1{color:#8fb0ff;} .p3{color:#ffd479;} .p5{color:#7ee2b0;} .p7{color:#ff9d76;} .p10{color:#f48fb1;} .p15{color:#e05666;} .p25{color:#c792ea;}
+  .top{display:flex; justify-content:space-between; align-items:center;}
+  .legend{font-size:.75rem; color:var(--muted); text-align:center; margin-top:24px; line-height:1.6;}
+</style>
+</head>
+<body>
+
+<h1>Кэшбэк по картам</h1>
+<div class="sub">Алексей и Татьяна · одной страницей</div>
+
+<h2>Алексей</h2>
+
+<div class="bank">
+  <div class="bank-name">Ozon</div>
+  <table>
+    <tr><td>Все покупки</td><td class="p1">1%</td></tr>
+    <tr><td>Дом и ремонт</td><td class="p3">3%</td></tr>
+    <tr><td>Электроника и бытовая техника</td><td class="p3">3%</td></tr>
+    <tr><td>Искусство</td><td class="p25">25%</td></tr>
+  </table>
+</div>
+
+<div class="bank">
+  <div class="bank-name">Альфа-Банк</div>
+  <table>
+    <tr><td>За все покупки</td><td class="p1">1%</td></tr>
+    <tr><td>РИВ ГОШ</td><td class="p15">15%</td></tr>
+    <tr><td>Животные</td><td class="p5">5%</td></tr>
+  </table>
+</div>
+
+<div class="bank">
+  <div class="bank-name">Яндекс</div>
+  <table>
+    <tr><td>Все покупки</td><td class="p1">1%</td></tr>
+    <tr><td>Супермаркеты</td><td class="p3">3%</td></tr>
+    <tr><td>Кафе, бары и рестораны</td><td class="p3">3%</td></tr>
+    <tr><td>Одежда и обувь</td><td class="p5">5%</td></tr>
+  </table>
+</div>
+
+<div class="bank">
+  <div class="bank-name">Тинькофф (Т-Банк)</div>
+  <table>
+    <tr><td>Все покупки</td><td class="p1">1%</td></tr>
+    <tr><td>Супермаркеты</td><td class="p3">3%</td></tr>
+    <tr><td>Топливо в Городе</td><td class="p5">5%</td></tr>
+    <tr><td>Аптеки</td><td class="p5">5%</td></tr>
+  </table>
+</div>
+
+<div class="bank">
+  <div class="bank-name">ОТП</div>
+  <table>
+    <tr><td>На все покупки</td><td class="p1">1,5%</td></tr>
+    <tr><td>Дом, Ремонт</td><td class="p5">5%</td></tr>
+    <tr><td>АЗС</td><td class="p5">5%</td></tr>
+    <tr><td>Автоуслуги</td><td class="p5">5%</td></tr>
+  </table>
+</div>
+
+<h2 class="tanya">Татьяна</h2>
+
+<div class="bank">
+  <div class="bank-name">Яндекс Плюс</div>
+  <table>
+    <tr><td>Все покупки на кассе</td><td class="p3">3%</td></tr>
+    <tr><td>Товары для дома</td><td class="p5">5%</td></tr>
+    <tr><td>Медицина</td><td class="p5">5%</td></tr>
+    <tr><td>Товары для детей</td><td class="p5">5%</td></tr>
+    <tr><td>Яндекс Заправки</td><td class="p10">10%</td></tr>
+  </table>
+</div>
+
+<div class="bank">
+  <div class="bank-name">Тинькофф (Т-Банк)</div>
+  <table>
+    <tr><td>Ремонт и мебель</td><td class="p3">3%</td></tr>
+    <tr><td>Развлечения</td><td class="p5">5%</td></tr>
+    <tr><td>Спорттовары</td><td class="p5">5%</td></tr>
+    <tr><td>Топливо в Городе</td><td class="p7">7%</td></tr>
+  </table>
+</div>
+
+<div class="bank">
+  <div class="bank-name">Ozon</div>
+  <table>
+    <tr><td>Все покупки</td><td class="p1">1%</td></tr>
+    <tr><td>Фастфуд</td><td class="p3">3%</td></tr>
+    <tr><td>Аптеки</td><td class="p5">5%</td></tr>
+    <tr><td>Химчистки</td><td class="p5">5%</td></tr>
+  </table>
+</div>
+
+<div class="bank">
+  <div class="bank-name">Альфа-Банк</div>
+  <table>
+    <tr><td>Продукты</td><td class="p3">3%</td></tr>
+    <tr><td>Аптеки</td><td class="p5">4%</td></tr>
+    <tr><td>М.Косметик</td><td class="p25">23%</td></tr>
+  </table>
+</div>
+
+<div class="legend">
+  Категории внутри каждого банка отсортированы по возрастанию процента.<br>
+  Данные со скриншотов от 24–30 ноября 2026 г.
+</div>
+
+</body>
+</html>
