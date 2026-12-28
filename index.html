@@ -1,171 +1,381 @@
-
-Создание таблицы кэшбэка
-Прочитай категории кэшбэка банков со скриншотов и создай таблицу с именами Алексей и Татьяна , что бы проще ориентироваться. Создай файл HTML для просмотра на мобильном телефоне. Постарайся сделать без вкладок, одной страницей. 
-
-Worked for 51s, 1 step
-Готово! Создал файл 
-kaskbek_aleksey_tatyana.html
- — одну страницу, адаптированную под мобильный телефон (без вкладок).
-
-Что внутри:
-
-Алексей: Ozon, Альфа-Банк, Яндекс, Тинькофф, ОТП — все категории и проценты со скриншотов.
-Татьяна: Яндекс Плюс, Тинькофф, Ozon, Альфа-Банк.
-Внутри каждого банка категории отсортированы по возрастанию процента, самые выгодные выделены цветом (15%, 23%, 25% — ярко-красным/фиолетовым, сразу бросаются в глаза).
-Тёмная тема, крупные строки — удобно листать на телефоне.
-Просто откройте файл в браузере телефона. Если захотите — могу добавить поиск по категориям или отсортировать по максимальному кэшбэку между банками (например, «аптеки: у кого выгоднее»).
-
-1 artefact
-
-HTML
-kaskbek_aleksey_tatyana
-Web Page
-
-Send a Message
-
-
-x-preview-l
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Кэшбэк — Алексей и Татьяна</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0e0f14">
+<title>Кэшбэк — Алексей и Таня</title>
 <style>
   :root{
-    --bg:#121218; --card:#1c1c26; --line:#2c2c3a;
-    --text:#eceaf4; --muted:#9a97ab;
-    --a1:#e05666; --a2:#6c8cff; --a3:#39c48e;
+    --bg:#0e0f14; --card:#181b26; --card2:#1e2230; --line:#2a2f40;
+    --text:#eef0f6; --muted:#9aa0b5; --tool:rgba(14,15,20,.82);
+    --hot:#ff5d6c; --hot-bg:rgba(255,93,108,.14);
+    --warm:#ffa14e; --warm-bg:rgba(255,161,78,.14);
+    --good:#3ecf8e; --good-bg:rgba(62,207,142,.14);
+    --mid:#5aa2ff; --mid-bg:rgba(90,162,255,.14);
+    --low:#a7adc2; --low-bg:rgba(167,173,194,.14);
+    --mark:rgba(255,221,64,.35);
+    --grad:linear-gradient(135deg,#7c5cff,#4f8cff);
+    --shadow:0 6px 24px rgba(0,0,0,.35);
   }
-  *{box-sizing:border-box; margin:0; padding:0;}
+  html[data-theme="light"]{
+    --bg:#f3f4f8; --card:#ffffff; --card2:#f6f7fb; --line:#e3e6ef;
+    --text:#1a1d29; --muted:#666d85; --tool:rgba(243,244,248,.85);
+    --hot:#d93040; --hot-bg:rgba(217,48,64,.10);
+    --warm:#c96a08; --warm-bg:rgba(201,106,8,.12);
+    --good:#0f9d6a; --good-bg:rgba(15,157,106,.10);
+    --mid:#1d6fe0; --mid-bg:rgba(29,111,224,.10);
+    --low:#5b6377; --low-bg:rgba(91,99,119,.10);
+    --mark:rgba(255,213,0,.5);
+    --shadow:0 6px 20px rgba(30,40,70,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
   body{
-    font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     background:var(--bg); color:var(--text);
-    padding:16px 12px 32px; max-width:640px; margin:0 auto;
+    font-size:17px; line-height:1.45;
+    padding:0 14px 40px; max-width:860px; margin:0 auto;
+    transition:background .25s,color .25s;
   }
-  h1{font-size:1.25rem; text-align:center; margin:6px 0 4px;}
-  .sub{text-align:center; color:var(--muted); font-size:.8rem; margin-bottom:18px;}
-  h2{
-    font-size:1.05rem; margin:22px 0 10px; padding-left:10px;
-    border-left:4px solid var(--a2); border-radius:2px;
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:radial-gradient(600px 300px at 50% -80px, rgba(124,92,255,.18), transparent 70%);
   }
-  h2.tanya{border-left-color:var(--a1);}
-  .bank{background:var(--card); border:1px solid var(--line); border-radius:14px; margin-bottom:12px; overflow:hidden;}
-  .bank-name{
-    padding:10px 14px 4px; font-weight:700; font-size:.9rem; color:var(--muted);
-    text-transform:uppercase; letter-spacing:.5px;
+  html[data-theme="light"] body::before{
+    background:radial-gradient(600px 300px at 50% -80px, rgba(124,92,255,.10), transparent 70%);
   }
-  table{width:100%; border-collapse:collapse;}
-  td{padding:9px 14px; border-top:1px solid var(--line); font-size:.95rem;}
-  td:first-child{color:var(--muted);}
-  td:last-child{text-align:right; font-weight:700; white-space:nowrap;}
-  .p1{color:#8fb0ff;} .p3{color:#ffd479;} .p5{color:#7ee2b0;} .p7{color:#ff9d76;} .p10{color:#f48fb1;} .p15{color:#e05666;} .p25{color:#c792ea;}
-  .top{display:flex; justify-content:space-between; align-items:center;}
-  .legend{font-size:.75rem; color:var(--muted); text-align:center; margin-top:24px; line-height:1.6;}
+  header.top{
+    position:relative; z-index:1; text-align:center; padding:22px 0 10px;
+  }
+  header.top h1{
+    font-size:1.5rem; font-weight:800; letter-spacing:.3px;
+    background:var(--grad); -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent; color:transparent;
+  }
+  header.top .sub{color:var(--muted); font-size:.82rem; margin-top:4px;}
+
+  /* --- toolbar: search + theme --- */
+  .toolbar{
+    position:sticky; top:0; z-index:20;
+    display:flex; gap:10px; align-items:center;
+    padding:10px 2px; margin:0 -2px;
+    background:var(--tool); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  }
+  .searchbox{
+    flex:1; display:flex; align-items:center; gap:8px;
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:10px 14px; box-shadow:var(--shadow);
+  }
+  .searchbox svg{flex:none; width:18px; height:18px; stroke:var(--muted);}
+  .searchbox input{
+    flex:1; background:none; border:none; outline:none;
+    color:var(--text); font-size:1rem; min-width:0;
+  }
+  .searchbox input::placeholder{color:var(--muted);}
+  .searchbox .clear{
+    display:none; border:none; background:var(--card2); color:var(--muted);
+    width:26px; height:26px; border-radius:50%; font-size:.9rem; cursor:pointer; line-height:1;
+  }
+  .searchbox.has-q .clear{display:block;}
+  #themeBtn{
+    flex:none; width:44px; height:44px; border-radius:14px; cursor:pointer;
+    background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow);
+    display:flex; align-items:center; justify-content:center;
+  }
+  #themeBtn svg{width:20px; height:20px; stroke:var(--text); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
+  html[data-theme="dark"] .icon-sun{display:block;}
+  html[data-theme="dark"] .icon-moon{display:none;}
+  html[data-theme="light"] .icon-sun{display:none;}
+  html[data-theme="light"] .icon-moon{display:block;}
+
+  /* --- counter / no results --- */
+  #counter{
+    display:none; text-align:center; margin:8px 0 0;
+    font-size:.85rem; color:var(--text);
+  }
+  #counter span{
+    display:inline-block; padding:5px 14px; border-radius:999px;
+    background:var(--mid-bg); color:var(--mid); font-weight:600;
+  }
+  #noresults{
+    display:none; text-align:center; color:var(--muted);
+    padding:26px 10px; font-size:.95rem;
+  }
+
+  /* --- tabs (narrow screens only) --- */
+  .tabs{
+    display:none; margin:10px 0 4px; padding:5px; gap:4px;
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    box-shadow:var(--shadow);
+  }
+  .tabs button{
+    flex:1; border:none; background:none; color:var(--muted);
+    font-size:.92rem; font-weight:600; padding:10px 4px; border-radius:12px; cursor:pointer;
+    white-space:nowrap;
+  }
+  .tabs button.active{background:var(--grad); color:#fff;}
+
+  /* --- columns --- */
+  .cols{display:grid; gap:18px; margin-top:14px; position:relative; z-index:1;}
+  .person-h{
+    display:flex; align-items:center; gap:10px; margin:6px 2px 12px;
+  }
+  .avatar{
+    width:38px; height:38px; border-radius:12px; flex:none;
+    background:var(--grad); color:#fff; font-weight:800; font-size:1.05rem;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .person-h .pname{font-size:1.12rem; font-weight:800;}
+  .person-h .pcount{font-size:.78rem; color:var(--muted);}
+
+  /* --- bank card --- */
+  .bank{
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    margin-bottom:14px; overflow:hidden; box-shadow:var(--shadow);
+    position:relative; transition:opacity .2s;
+  }
+  .bank::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--brand);
+  }
+  .bank.dim{opacity:.32;}
+  .bank-h{
+    display:flex; align-items:center; gap:10px; padding:13px 14px 11px 18px;
+    border-bottom:1px solid var(--line); background:var(--card2);
+  }
+  .bicon{
+    flex:none; width:34px; height:34px; border-radius:10px;
+    background:var(--brand); color:#fff; font-weight:800; font-size:.95rem;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .bicon.dark-txt{color:#1a1d29;}
+  .bname{font-weight:700; font-size:1rem; flex:1; min-width:0;}
+  .best{
+    flex:none; font-size:.75rem; font-weight:700; color:var(--muted);
+    border:1px solid var(--line); border-radius:999px; padding:3px 10px;
+  }
+  .rows{list-style:none;}
+  .row{
+    display:flex; align-items:center; gap:10px;
+    padding:10px 14px 10px 18px; border-bottom:1px solid var(--line);
+  }
+  .row:last-child{border-bottom:none;}
+  .row .cat{flex:1; font-size:.98rem; min-width:0;}
+  .pct{
+    flex:none; font-weight:800; font-size:.95rem;
+    padding:4px 12px; border-radius:999px; min-width:56px; text-align:center;
+  }
+  .t-hot{background:var(--hot-bg); color:var(--hot);}
+  .t-warm{background:var(--warm-bg); color:var(--warm);}
+  .t-good{background:var(--good-bg); color:var(--good);}
+  .t-mid{background:var(--mid-bg); color:var(--mid);}
+  .t-low{background:var(--low-bg); color:var(--low);}
+  mark{background:var(--mark); color:inherit; border-radius:4px; padding:0 2px;}
+
+  footer{
+    text-align:center; color:var(--muted); font-size:.75rem;
+    margin-top:26px; line-height:1.7; position:relative; z-index:1;
+  }
+
+  /* --- wide screen: two columns, tabs hidden --- */
+  @media (min-width:761px){
+    .tabs{display:none;}
+    .cols{grid-template-columns:1fr 1fr; align-items:start;}
+  }
+  /* --- narrow screen: tabs switch views --- */
+  @media (max-width:760px){
+    .tabs{display:flex;}
+    .wrap[data-view="alexey"]:not(.searching) .col-tanya{display:none;}
+    .wrap[data-view="tanya"]:not(.searching) .col-alexey{display:none;}
+  }
+  /* --- during search both are always shown --- */
+  body.searching .col-alexey, body.searching .col-tanya{display:block !important;}
 </style>
 </head>
-<body>
+<body class="wrap" data-view="both">
 
-<h1>Кэшбэк по картам</h1>
-<div class="sub">Алексей и Татьяна · одной страницей</div>
+<header class="top">
+  <h1>Кэшбэк по картам</h1>
+  <div class="sub">Алексей и Таня · всё на одной странице</div>
+</header>
 
-<h2>Алексей</h2>
-
-<div class="bank">
-  <div class="bank-name">Ozon</div>
-  <table>
-    <tr><td>Все покупки</td><td class="p1">1%</td></tr>
-    <tr><td>Дом и ремонт</td><td class="p3">3%</td></tr>
-    <tr><td>Электроника и бытовая техника</td><td class="p3">3%</td></tr>
-    <tr><td>Искусство</td><td class="p25">25%</td></tr>
-  </table>
+<div class="toolbar">
+  <div class="searchbox" id="searchbox">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Поиск категории: Аптеки, Топливо…" autocomplete="off">
+    <button class="clear" id="clearBtn" aria-label="Очистить">&times;</button>
+  </div>
+  <button id="themeBtn" aria-label="Сменить тему">
+    <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
 </div>
 
-<div class="bank">
-  <div class="bank-name">Альфа-Банк</div>
-  <table>
-    <tr><td>За все покупки</td><td class="p1">1%</td></tr>
-    <tr><td>РИВ ГОШ</td><td class="p15">15%</td></tr>
-    <tr><td>Животные</td><td class="p5">5%</td></tr>
-  </table>
-</div>
+<div id="counter"><span></span></div>
+<div id="noresults">Ничего не найдено — попробуйте другое слово, например «Аптеки»</div>
 
-<div class="bank">
-  <div class="bank-name">Яндекс</div>
-  <table>
-    <tr><td>Все покупки</td><td class="p1">1%</td></tr>
-    <tr><td>Супермаркеты</td><td class="p3">3%</td></tr>
-    <tr><td>Кафе, бары и рестораны</td><td class="p3">3%</td></tr>
-    <tr><td>Одежда и обувь</td><td class="p5">5%</td></tr>
-  </table>
-</div>
+<nav class="tabs" id="tabs">
+  <button data-view="alexey">Алексей</button>
+  <button data-view="tanya">Таня</button>
+  <button data-view="both" class="active">Оба рядом</button>
+</nav>
 
-<div class="bank">
-  <div class="bank-name">Тинькофф (Т-Банк)</div>
-  <table>
-    <tr><td>Все покупки</td><td class="p1">1%</td></tr>
-    <tr><td>Супермаркеты</td><td class="p3">3%</td></tr>
-    <tr><td>Топливо в Городе</td><td class="p5">5%</td></tr>
-    <tr><td>Аптеки</td><td class="p5">5%</td></tr>
-  </table>
-</div>
+<main class="cols">
+  <section class="col col-alexey">
+    <div class="person-h">
+      <div class="avatar">А</div>
+      <div>
+        <div class="pname">Алексей</div>
+        <div class="pcount" id="cnt-alexey"></div>
+      </div>
+    </div>
+    <div class="banks" id="banks-alexey"></div>
+  </section>
 
-<div class="bank">
-  <div class="bank-name">ОТП</div>
-  <table>
-    <tr><td>На все покупки</td><td class="p1">1,5%</td></tr>
-    <tr><td>Дом, Ремонт</td><td class="p5">5%</td></tr>
-    <tr><td>АЗС</td><td class="p5">5%</td></tr>
-    <tr><td>Автоуслуги</td><td class="p5">5%</td></tr>
-  </table>
-</div>
+  <section class="col col-tanya">
+    <div class="person-h">
+      <div class="avatar" style="background:linear-gradient(135deg,#ff5d8f,#ff8f5d)">Т</div>
+      <div>
+        <div class="pname">Таня</div>
+        <div class="pcount" id="cnt-tanya"></div>
+      </div>
+    </div>
+    <div class="banks" id="banks-tanya"></div>
+  </section>
+</main>
 
-<h2 class="tanya">Татьяна</h2>
+<footer>
+  Категории отсортированы по возрастанию процента · поиск подсвечивает совпадения у обоих<br>
+  Данные со скриншотов приложений от 24–30 ноября 2026 г.
+</footer>
 
-<div class="bank">
-  <div class="bank-name">Яндекс Плюс</div>
-  <table>
-    <tr><td>Все покупки на кассе</td><td class="p3">3%</td></tr>
-    <tr><td>Товары для дома</td><td class="p5">5%</td></tr>
-    <tr><td>Медицина</td><td class="p5">5%</td></tr>
-    <tr><td>Товары для детей</td><td class="p5">5%</td></tr>
-    <tr><td>Яндекс Заправки</td><td class="p10">10%</td></tr>
-  </table>
-</div>
+<script>
+"use strict";
 
-<div class="bank">
-  <div class="bank-name">Тинькофф (Т-Банк)</div>
-  <table>
-    <tr><td>Ремонт и мебель</td><td class="p3">3%</td></tr>
-    <tr><td>Развлечения</td><td class="p5">5%</td></tr>
-    <tr><td>Спорттовары</td><td class="p5">5%</td></tr>
-    <tr><td>Топливо в Городе</td><td class="p7">7%</td></tr>
-  </table>
-</div>
+const DATA = {
+  alexey: {
+    banks: [
+      { bank:"Ozon", icon:"O", color:"#4a7dff", cats:[
+        ["Все покупки",1],["Дом и ремонт",3],["Электроника и бытовая техника",3],["Искусство",25]
+      ]},
+      { bank:"Альфа-Банк", icon:"А", color:"#ef3124", cats:[
+        ["За все покупки",1],["Животные",5],["РИВ ГОШ",15]
+      ]},
+      { bank:"Яндекс", icon:"Я", color:"#fc3f1d", cats:[
+        ["Все покупки",1],["Супермаркеты",3],["Кафе, бары и рестораны",3],["Одежда и обувь",5]
+      ]},
+      { bank:"Тинькофф (Т-Банк)", icon:"Т", color:"#ffdd2d", dark:true, cats:[
+        ["Все покупки",1],["Супермаркеты",3],["Топливо в Городе",5],["Аптеки",5]
+      ]},
+      { bank:"ОТП Банк", icon:"О", color:"#f5822a", cats:[
+        ["На все покупки",1.5],["Дом, ремонт",5],["АЗС",5],["Автоуслуги",5]
+      ]}
+    ]
+  },
+  tanya: {
+    banks: [
+      { bank:"Яндекс", icon:"Я", color:"#fc3f1d", cats:[
+        ["Все покупки на кассе",3],["Товары для дома",5],["Медицина",5],["Товары для детей",5],["Яндекс Заправки",10]
+      ]},
+      { bank:"Тинькофф (Т-Банк)", icon:"Т", color:"#ffdd2d", dark:true, cats:[
+        ["Ремонт и мебель",3],["Развлечения",5],["Спорттовары",5],["Топливо в Городе",7]
+      ]},
+      { bank:"Ozon", icon:"O", color:"#4a7dff", cats:[
+        ["Все покупки",1],["Фастфуд",3],["Аптеки",5],["Химчистки",5]
+      ]},
+      { bank:"Альфа-Банк", icon:"А", color:"#ef3124", cats:[
+        ["Продукты",3],["Аптеки",4],["М.Косметик",23]
+      ]}
+    ]
+  }
+};
 
-<div class="bank">
-  <div class="bank-name">Ozon</div>
-  <table>
-    <tr><td>Все покупки</td><td class="p1">1%</td></tr>
-    <tr><td>Фастфуд</td><td class="p3">3%</td></tr>
-    <tr><td>Аптеки</td><td class="p5">5%</td></tr>
-    <tr><td>Химчистки</td><td class="p5">5%</td></tr>
-  </table>
-</div>
+const fmt = v => (v % 1 ? v.toFixed(1) : String(v)).replace(".", ",") + "%";
+const tier = v => v >= 15 ? "hot" : v >= 7 ? "warm" : v >= 5 ? "good" : v >= 3 ? "mid" : "low";
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rx = q => q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const hi = (text, q) => {
+  if (!q) return esc(text);
+  return esc(text).replace(new RegExp("(" + rx(q) + ")", "gi"), "<mark>$&</mark>");
+};
 
-<div class="bank">
-  <div class="bank-name">Альфа-Банк</div>
-  <table>
-    <tr><td>Продукты</td><td class="p3">3%</td></tr>
-    <tr><td>Аптеки</td><td class="p5">4%</td></tr>
-    <tr><td>М.Косметик</td><td class="p25">23%</td></tr>
-  </table>
-</div>
+const input = document.getElementById("q");
+const searchbox = document.getElementById("searchbox");
+const clearBtn = document.getElementById("clearBtn");
+const counterEl = document.getElementById("counter");
+const counterSpan = counterEl.querySelector("span");
+const nores = document.getElementById("noresults");
+const wrap = document.body;
 
-<div class="legend">
-  Категории внутри каждого банка отсортированы по возрастанию процента.<br>
-  Данные со скриншотов от 24–30 ноября 2026 г.
-</div>
+function bankCard(b, q) {
+  const ql = q.toLowerCase();
+  const matched = q ? b.cats.filter(c => c[0].toLowerCase().includes(ql)) : b.cats;
+  const hasMatch = q ? matched.length > 0 : true;
+  const shown = q ? matched : b.cats;
+  const best = Math.max.apply(null, b.cats.map(c => c[1]));
+  const rows = shown.map(c =>
+    '<li class="row"><span class="cat">' + hi(c[0], q) + '</span>' +
+    '<span class="pct t-' + tier(c[1]) + '">' + fmt(c[1]) + "</span></li>"
+  ).join("");
+  return {
+    html:
+      '<section class="bank' + (q && !hasMatch ? " dim" : "") + '" style="--brand:' + b.color + '">' +
+        '<header class="bank-h">' +
+          '<span class="bicon' + (b.dark ? " dark-txt" : "") + '">' + b.icon + "</span>" +
+          '<span class="bname">' + esc(b.bank) + "</span>" +
+          '<span class="best">до ' + fmt(best) + "</span>" +
+        "</header>" +
+        '<ul class="rows">' + rows + "</ul>" +
+      "</section>",
+    matches: matched.length
+  };
+}
 
+function render() {
+  const q = input.value.trim();
+  document.body.classList.toggle("searching", q.length > 0);
+  searchbox.classList.toggle("has-q", q.length > 0);
+  let total = 0;
+  for (const key of ["alexey", "tanya"]) {
+    const results = DATA[key].banks.map(b => bankCard(b, q));
+    total += results.reduce((s, r) => s + r.matches, 0);
+    document.getElementById("banks-" + key).innerHTML = results.map(r => r.html).join("");
+    const nBanks = DATA[key].banks.length;
+    document.getElementById("cnt-" + key).textContent =
+      nBanks + " " + (nBanks === 5 ? "банков" : "банка");
+  }
+  if (q) {
+    counterEl.style.display = "block";
+    counterSpan.textContent = "Найдено категорий: " + total;
+    nores.style.display = total === 0 ? "block" : "none";
+  } else {
+    counterEl.style.display = "none";
+    nores.style.display = "none";
+  }
+}
+
+input.addEventListener("input", render);
+clearBtn.addEventListener("click", () => { input.value = ""; render(); input.focus(); });
+
+const tabs = document.getElementById("tabs");
+tabs.addEventListener("click", e => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  wrap.dataset.view = btn.dataset.view;
+  tabs.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+});
+
+const themeBtn = document.getElementById("themeBtn");
+themeBtn.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("cb-theme", next); } catch (e) {}
+});
+try {
+  const saved = localStorage.getItem("cb-theme");
+  if (saved) document.documentElement.dataset.theme = saved;
+} catch (e) {}
+
+render();
+</script>
 </body>
 </html>
